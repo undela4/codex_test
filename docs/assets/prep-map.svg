@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Developer preparation map</title>
+  <desc id="desc">A dark workspace illustration with connected tracks for MERN, Odoo, deployment, AI, and interview preparation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14231f"/>
+      <stop offset="0.45" stop-color="#21332b"/>
+      <stop offset="1" stop-color="#101719"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7e4" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#cbe7dd" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M0 802 C242 698 360 790 548 710 C776 612 876 440 1120 514 C1304 570 1412 474 1600 392 L1600 1000 L0 1000 Z" fill="#315f55" opacity="0.38"/>
+  <path d="M0 214 C228 266 410 172 642 228 C902 292 1044 148 1284 184 C1418 204 1500 260 1600 238 L1600 0 L0 0 Z" fill="#2d4f62" opacity="0.34"/>
+  <g filter="url(#shadow)">
+    <rect x="214" y="170" width="438" height="286" rx="26" fill="url(#panel)"/>
+    <rect x="260" y="226" width="178" height="20" rx="10" fill="#136f63"/>
+    <rect x="260" y="278" width="310" height="18" rx="9" fill="#18201c" opacity="0.64"/>
+    <rect x="260" y="322" width="250" height="18" rx="9" fill="#18201c" opacity="0.42"/>
+    <rect x="260" y="366" width="330" height="18" rx="9" fill="#18201c" opacity="0.28"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="814" y="154" width="392" height="218" rx="26" fill="#e5eefb" opacity="0.92"/>
+    <circle cx="888" cy="236" r="42" fill="#224f8f"/>
+    <rect x="954" y="208" width="172" height="18" rx="9" fill="#18201c" opacity="0.58"/>
+    <rect x="954" y="254" width="210" height="18" rx="9" fill="#18201c" opacity="0.34"/>
+    <rect x="954" y="300" width="148" height="18" rx="9" fill="#18201c" opacity="0.24"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="528" y="554" width="492" height="272" rx="26" fill="#fffdf7" opacity="0.94"/>
+    <rect x="580" y="618" width="118" height="118" rx="22" fill="#f5ebcc"/>
+    <path d="M617 694 L643 720 L684 658" fill="none" stroke="#8b6413" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="742" y="624" width="196" height="18" rx="9" fill="#136f63"/>
+    <rect x="742" y="672" width="222" height="18" rx="9" fill="#18201c" opacity="0.42"/>
+    <rect x="742" y="720" width="166" height="18" rx="9" fill="#18201c" opacity="0.24"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="9" opacity="0.9">
+    <path d="M652 306 C736 280 758 260 814 252" stroke="#44d6aa"/>
+    <path d="M1010 372 C986 472 926 514 874 554" stroke="#f2c14e"/>
+    <path d="M530 456 C570 504 598 528 650 554" stroke="#ef7b45"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="800" font-size="38">
+    <text x="260" y="198" fill="#fffdf7">MERN</text>
+    <text x="814" y="130" fill="#fffdf7">Odoo ERP</text>
+    <text x="528" y="530" fill="#fffdf7">Progress</text>
+    <text x="1082" y="740" fill="#dbeee8">AI</text>
+    <text x="1198" y="814" fill="#f5ebcc">Docker</text>
+    <text x="118" y="700" fill="#e5eefb">Linux</text>
+  </g>
+  <g opacity="0.72">
+    <circle cx="1156" cy="724" r="18" fill="#a84432"/>
+    <circle cx="1298" cy="798" r="18" fill="#8b6413"/>
+    <circle cx="206" cy="684" r="18" fill="#224f8f"/>
+    <circle cx="1402" cy="226" r="10" fill="#44d6aa"/>
+    <circle cx="136" cy="156" r="10" fill="#f2c14e"/>
+    <circle cx="1454" cy="570" r="12" fill="#ef7b45"/>
+  </g>
+</svg>

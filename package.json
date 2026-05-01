@@ -1,0 +1,11 @@
+{
+  "name": "developer-preparation-dashboard",
+  "version": "1.0.0",
+  "description": "Static preparation dashboard for MERN, Odoo, deployment, and AI interview readiness.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC"
+}

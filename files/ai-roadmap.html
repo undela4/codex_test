@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Specialist Roadmap</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --ink: #18201c;
+      --muted: #637067;
+      --line: #d7d2c5;
+      --paper: #fffdf7;
+      --green: #136f63;
+      --green-2: #e0f1eb;
+      --blue: #224f8f;
+      --blue-2: #e5eefb;
+      --red: #a84432;
+      --red-2: #f8e5df;
+      --gold: #8b6413;
+      --gold-2: #f5ebcc;
+      --shadow: 0 18px 45px rgba(24, 32, 28, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 66vh;
+      display: grid;
+      align-items: end;
+      color: #fffdf7;
+      background:
+        linear-gradient(90deg, rgba(14, 18, 16, 0.94), rgba(18, 28, 34, 0.72) 58%, rgba(18, 28, 34, 0.28)),
+        url("assets/prep-map.svg") center / cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 30%;
+      background: linear-gradient(0deg, var(--bg), rgba(247, 245, 239, 0));
+    }
+
+    .hero-inner,
+    main {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 36px 0 90px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 52px;
+    }
+
+    .nav-link,
+    .btn,
+    .control-btn {
+      min-height: 40px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 850;
+    }
+
+    .nav-link {
+      padding: 0 13px;
+      background: rgba(255, 253, 247, 0.12);
+      color: #fffdf7;
+      outline: 1px solid rgba(255, 253, 247, 0.32);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 18px;
+      color: #dbeee8;
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #44d6aa;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.5rem, 6.6vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 24px 0 0;
+      color: #ece9df;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 0 18px;
+      background: #fffdf7;
+      color: var(--ink);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 253, 247, 0.14);
+      color: #fffdf7;
+      outline: 1px solid rgba(255, 253, 247, 0.34);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      margin-top: -52px;
+      padding-bottom: 60px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .metric,
+    .panel,
+    .task,
+    .phase,
+    .build-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .metric {
+      min-height: 116px;
+      padding: 18px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.7rem;
+      line-height: 1.05;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .section-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .path {
+      display: grid;
+      gap: 12px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .phase-time {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .phase p,
+    .build-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stack-note {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stack-note li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stack-note li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .label {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .value {
+      text-align: right;
+      font-weight: 900;
+    }
+
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .build-card {
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 850;
+      white-space: nowrap;
+      margin-bottom: 10px;
+    }
+
+    .pill.problem { background: var(--gold-2); color: var(--gold); }
+    .pill.agent { background: var(--red-2); color: var(--red); }
+    .pill.system { background: var(--blue-2); color: var(--blue); }
+    .pill.product { background: var(--green-2); color: var(--green); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .control-btn,
+    .select,
+    .input,
+    .note-area {
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fffdf7;
+      color: var(--ink);
+    }
+
+    .control-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      font-weight: 850;
+    }
+
+    .control-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fffdf7;
+    }
+
+    .select,
+    .input {
+      min-height: 38px;
+      padding: 0 12px;
+    }
+
+    .progress-bar {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7e2d6;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #2e8fb3);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .track-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: start;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .track-column {
+      min-width: 220px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfaf4;
+      padding: 12px;
+    }
+
+    .track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .track-head strong {
+      font-size: 0.95rem;
+    }
+
+    .track-count {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .track-tasks {
+      display: grid;
+      gap: 8px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      box-shadow: none;
+    }
+
+    .task input {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    .task-title {
+      margin: 0;
+      font-weight: 850;
+    }
+
+    .task-meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      padding: 14px;
+    }
+
+    .add-task {
+      display: grid;
+      grid-template-columns: 1fr 150px auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .source-list a {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 0 16px 42px;
+    }
+
+    @media (max-width: 900px) {
+      .metrics,
+      .grid,
+      .build-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .track-board {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+      }
+
+      .phase {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        margin-top: -38px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner,
+      main {
+        width: min(100% - 24px, 1160px);
+      }
+
+      h1 {
+        font-size: clamp(2.3rem, 13vw, 4rem);
+      }
+
+      .panel,
+      .metric {
+        padding: 16px;
+      }
+
+      .task {
+        grid-template-columns: 26px 1fr;
+      }
+
+      .task .pill {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .add-task,
+      .stack-note li {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .track-board {
+        grid-template-columns: 1fr;
+        overflow-x: visible;
+      }
+
+      .value {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <nav class="top-nav" aria-label="Page navigation">
+        <a class="nav-link" href="index.html">Preparation Dashboard</a>
+        <a class="nav-link" href="#roadmap">Roadmap</a>
+        <a class="nav-link" href="#tracker">Tracker</a>
+        <a class="nav-link" href="#projects">Build Proof</a>
+      </nav>
+      <p class="eyebrow"><span class="dot"></span> AI specialist direction</p>
+      <h1>Become a critical problem solver who can design and build AI systems</h1>
+      <p class="hero-copy">
+        Keep MERN as your software engineering base, then grow toward agents, retrieval systems, LLM product engineering, evaluation, deployment, and system design for big MNCs and serious startups.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#tracker">Track Progress</a>
+        <a class="btn secondary" href="#roadmap">See Timeline</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics" aria-label="AI roadmap metrics">
+      <article class="metric">
+        <span>Career North Star</span>
+        <strong>AI Specialist</strong>
+      </article>
+      <article class="metric">
+        <span>Base Skill</span>
+        <strong>MERN</strong>
+      </article>
+      <article class="metric">
+        <span>Timeline</span>
+        <strong>18 months</strong>
+      </article>
+      <article class="metric">
+        <span>Target</span>
+        <strong>MNCs + startups</strong>
+      </article>
+    </section>
+
+    <div class="grid">
+      <section>
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Positioning</h2>
+              <p class="section-note">Your MERN stack remains useful, but it becomes the delivery layer for AI products.</p>
+            </div>
+          </div>
+          <ul class="stack-note">
+            <li><span class="label">Keep as base</span><span class="value">React, Node.js, Express, MongoDB</span></li>
+            <li><span class="label">Add AI product skill</span><span class="value">LLM apps, RAG, agents, evals</span></li>
+            <li><span class="label">Add engineering depth</span><span class="value">System design, cloud, Docker, Linux</span></li>
+            <li><span class="label">Add problem-solving proof</span><span class="value">DSA, debugging, architecture notes</span></li>
+            <li><span class="label">Best job angle</span><span class="value">AI full-stack engineer / AI product engineer</span></li>
+          </ul>
+        </article>
+
+        <article class="panel" id="roadmap">
+          <div class="panel-header">
+            <div>
+              <h2>18 Month Roadmap</h2>
+              <p class="section-note">A staged route from web developer to AI systems builder.</p>
+            </div>
+          </div>
+          <div class="path">
+            <div class="phase">
+              <div class="phase-time">0-2 months</div>
+              <div>
+                <h3>Strengthen engineering fundamentals</h3>
+                <p>JavaScript, TypeScript basics, APIs, database modeling, Git discipline, Linux commands, Docker, HTTP, auth, caching, queues, and clean code.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">2-4 months</div>
+              <div>
+                <h3>Problem solving and interview base</h3>
+                <p>Arrays, strings, hash maps, recursion, trees, graphs, sorting, binary search, complexity analysis, and clear explanation habits.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">4-6 months</div>
+              <div>
+                <h3>LLM application engineering</h3>
+                <p>Prompting, structured outputs, function calling, model selection, streaming, tool use, rate limits, cost controls, and safe API design.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">6-9 months</div>
+              <div>
+                <h3>Retrieval and knowledge systems</h3>
+                <p>Embeddings, chunking, metadata, vector search, hybrid search, RAG quality checks, citations, document pipelines, and failure analysis.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">9-12 months</div>
+              <div>
+                <h3>Agents and orchestration</h3>
+                <p>Tool-calling loops, task planning, state, memory, guardrails, human approval, trace inspection, background jobs, and multi-step workflows.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">12-15 months</div>
+              <div>
+                <h3>AI system design</h3>
+                <p>Design scalable AI services with queues, caching, observability, eval pipelines, privacy boundaries, deployment strategy, and rollback plans.</p>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-time">15-18 months</div>
+              <div>
+                <h3>MNC and startup interview sprint</h3>
+                <p>Mock interviews, portfolio case studies, project deep-dives, behavioral stories, architecture diagrams, and live demos.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="projects">
+          <div class="panel-header">
+            <div>
+              <h2>Build Proof</h2>
+              <p class="section-note">These projects turn learning into interview evidence.</p>
+            </div>
+          </div>
+          <div class="build-grid">
+            <div class="build-card">
+              <span class="pill product">Portfolio project</span>
+              <h3>AI Resume and Job Match Assistant</h3>
+              <p>Upload resume, parse skills, compare job descriptions, score gaps, generate learning tasks, and show traceable reasoning.</p>
+            </div>
+            <div class="build-card">
+              <span class="pill agent">Agent project</span>
+              <h3>Developer Task Agent</h3>
+              <p>Plan code tasks, call tools, inspect files, generate patches, write test plans, and require human approval before risky actions.</p>
+            </div>
+            <div class="build-card">
+              <span class="pill system">System project</span>
+              <h3>RAG Knowledge Base</h3>
+              <p>Index PDFs, docs, and notes with embeddings, metadata filters, citations, quality evals, and a React chat interface.</p>
+            </div>
+            <div class="build-card">
+              <span class="pill problem">Media AI project</span>
+              <h3>FFmpeg + AI Video Pipeline</h3>
+              <p>Trim, compress, extract frames, transcribe, summarize, generate clips, and expose the workflow through FastAPI.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="tracker">
+          <div class="panel-header">
+            <div>
+              <h2>AI Roadmap Tracker</h2>
+              <p class="section-note">Progress is saved in this browser separately from the MERN/Odoo dashboard.</p>
+            </div>
+            <div class="controls">
+              <select class="select" id="filter">
+                <option value="all">All</option>
+                <option value="core">Core</option>
+                <option value="problem">Problem Solving</option>
+                <option value="llm">LLM</option>
+                <option value="system">System Design</option>
+              </select>
+              <button class="control-btn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="progress-bar" aria-label="AI roadmap progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0% complete</div>
+          <div class="task-list" id="taskList"></div>
+          <form class="add-task" id="addTaskForm">
+            <input class="input" id="newTaskTitle" type="text" placeholder="Add a custom AI roadmap task" required>
+            <select class="select" id="newTaskTrack">
+              <option value="core">Core</option>
+              <option value="problem">Problem Solving</option>
+              <option value="llm">LLM</option>
+              <option value="system">System Design</option>
+            </select>
+            <button class="control-btn primary" type="submit">Add</button>
+          </form>
+        </article>
+      </section>
+
+      <aside>
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Weekly Operating Rule</h2>
+              <p class="section-note">Use AI heavily, but prove you understand the system.</p>
+            </div>
+          </div>
+          <textarea class="note-area" id="weeklyFocus" placeholder="Example: This week I will solve 12 DSA problems, build strict function calling in one AI app, and write one system design note."></textarea>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Critical Problem Solver Checklist</h2>
+              <p class="section-note">Practice these habits until they become automatic.</p>
+            </div>
+          </div>
+          <div class="task-list">
+            <label class="task">
+              <input type="checkbox" class="habit-check" data-key="ask-why">
+              <div>
+                <p class="task-title">Ask what problem is really being solved before choosing a tool.</p>
+                <p class="task-meta">Avoid building AI features just because AI is fashionable.</p>
+              </div>
+            </label>
+            <label class="task">
+              <input type="checkbox" class="habit-check" data-key="measure">
+              <div>
+                <p class="task-title">Define success metrics before implementation.</p>
+                <p class="task-meta">Accuracy, latency, cost, safety, maintainability, and user value.</p>
+              </div>
+            </label>
+            <label class="task">
+              <input type="checkbox" class="habit-check" data-key="failure">
+              <div>
+                <p class="task-title">Write failure cases for every AI workflow.</p>
+                <p class="task-meta">Bad retrieval, wrong tool call, hallucination, timeout, auth issue, and fallback.</p>
+              </div>
+            </label>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Interview Targets</h2>
+              <p class="section-note">Prepare for both scale and product speed.</p>
+            </div>
+          </div>
+          <ul class="stack-note">
+            <li><span class="label">Big MNCs</span><span class="value">DSA, CS basics, scale, clarity</span></li>
+            <li><span class="label">AI startups</span><span class="value">Shipping speed, ownership, product thinking</span></li>
+            <li><span class="label">AI engineer edge</span><span class="value">Eval mindset + deployed demos</span></li>
+            <li><span class="label">Story to tell</span><span class="value">I build with AI and build AI systems</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Source Anchors</h2>
+              <p class="section-note">Official concepts used to shape this page.</p>
+            </div>
+          </div>
+          <ul class="source-list">
+            <li><a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noreferrer">OpenAI model selection</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents" target="_blank" rel="noreferrer">Agents SDK overview</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noreferrer">Function calling and tools</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/retrieval" target="_blank" rel="noreferrer">Retrieval and vector stores</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Export Progress</h2>
+              <p class="section-note">Move your roadmap state between browsers.</p>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="control-btn primary" id="exportBtn" type="button">Export JSON</button>
+            <button class="control-btn" id="importBtn" type="button">Import JSON</button>
+          </div>
+          <textarea class="note-area" id="progressJson" placeholder="Exported progress appears here. Paste saved JSON here before importing."></textarea>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    AI specialist roadmap page. Progress is stored locally in your browser.
+  </footer>
+
+  <script>
+    const storageKey = "ai-specialist-roadmap-v1";
+    const defaultTasks = [
+      { id: "ts-core", title: "Learn TypeScript fundamentals and convert one MERN project to typed code.", track: "core", done: false },
+      { id: "linux-docker", title: "Deploy one Node or FastAPI app using Docker, env variables, logs, and reverse proxy notes.", track: "core", done: false },
+      { id: "dsa-50", title: "Solve 50 DSA problems: arrays, strings, hash maps, recursion, trees, and graphs.", track: "problem", done: false },
+      { id: "system-notes", title: "Write 10 short system design notes: URL shortener, chat, job queue, search, notification, and file upload.", track: "system", done: false },
+      { id: "prompting", title: "Build a prompt lab comparing outputs, failures, structured responses, and cost tradeoffs.", track: "llm", done: false },
+      { id: "function-calling", title: "Implement strict function calling in one app with validation, tool errors, and retry behavior.", track: "llm", done: false },
+      { id: "rag-app", title: "Build a RAG app with document upload, chunking, embeddings, metadata filters, and citations.", track: "llm", done: false },
+      { id: "agent-workflow", title: "Build an agent workflow with planning, tools, state, logs, and human approval for risky actions.", track: "llm", done: false },
+      { id: "evals", title: "Create an evaluation set for one AI feature and track accuracy, latency, and cost changes.", track: "system", done: false },
+      { id: "portfolio-case-study", title: "Write one case study explaining architecture, tradeoffs, failures, and what you improved.", track: "system", done: false },
+      { id: "mock-mnc", title: "Complete two MNC-style mock interviews: DSA plus system design.", track: "problem", done: false },
+      { id: "mock-startup", title: "Complete two startup-style mocks: product sense, shipping plan, debugging, and ownership.", track: "problem", done: false }
+    ];
+
+    const trackLabels = {
+      core: "Core",
+      problem: "Problem",
+      llm: "LLM",
+      system: "System"
+    };
+
+    const taskList = document.getElementById("taskList");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const filter = document.getElementById("filter");
+    const weeklyFocus = document.getElementById("weeklyFocus");
+    const progressJson = document.getElementById("progressJson");
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && Array.isArray(saved.tasks)) {
+          return {
+            tasks: saved.tasks,
+            weeklyFocus: saved.weeklyFocus || "",
+            habits: saved.habits || {}
+          };
+        }
+      } catch (error) {
+        console.warn("Could not load AI roadmap state", error);
+      }
+
+      return { tasks: defaultTasks, weeklyFocus: "", habits: {} };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function renderTasks() {
+      const selected = filter.value;
+      const visibleTasks = state.tasks.filter((task) => selected === "all" || task.track === selected);
+
+      taskList.innerHTML = visibleTasks.map((task) => `
+        <label class="task">
+          <input type="checkbox" data-task-id="${task.id}" ${task.done ? "checked" : ""}>
+          <div>
+            <p class="task-title">${task.title}</p>
+            <p class="task-meta">${task.done ? "Completed" : "Pending"} · ${trackLabels[task.track]}</p>
+          </div>
+          <span class="pill ${task.track === "problem" ? "problem" : task.track === "llm" ? "agent" : task.track === "system" ? "system" : "product"}">${trackLabels[task.track]}</span>
+        </label>
+      `).join("");
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter((task) => task.done).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressFill.style.width = `${percent}%`;
+      progressText.textContent = `${percent}% complete · ${done} of ${total} AI roadmap tasks done`;
+    }
+
+    function renderTasks() {
+      const selected = filter.value;
+      const tracks = selected === "all" ? Object.keys(trackLabels) : [selected];
+
+      taskList.className = "track-board";
+      taskList.innerHTML = tracks.map((track) => {
+        const tasks = state.tasks.filter((task) => task.track === track);
+        const done = tasks.filter((task) => task.done).length;
+        const pillClass = track === "problem" ? "problem" : track === "llm" ? "agent" : track === "system" ? "system" : "product";
+        const taskMarkup = tasks.map((task) => `
+          <label class="task">
+            <input type="checkbox" data-task-id="${task.id}" ${task.done ? "checked" : ""}>
+            <div>
+              <p class="task-title">${task.title}</p>
+              <p class="task-meta">${task.done ? "Completed" : "Pending"} - ${trackLabels[task.track]}</p>
+            </div>
+          </label>
+        `).join("");
+
+        return `
+          <section class="track-column">
+            <div class="track-head">
+              <strong>${trackLabels[track]}</strong>
+              <span class="track-count">${done}/${tasks.length}</span>
+            </div>
+            <span class="pill ${pillClass}">${trackLabels[track]}</span>
+            <div class="track-tasks">${taskMarkup || "<p class='task-meta'>No tasks in this track yet.</p>"}</div>
+          </section>
+        `;
+      }).join("");
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter((task) => task.done).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressFill.style.width = `${percent}%`;
+      progressText.textContent = `${percent}% complete - ${done} of ${total} AI roadmap tasks done`;
+    }
+
+    taskList.addEventListener("change", (event) => {
+      const checkbox = event.target.closest("input[type='checkbox']");
+      if (!checkbox) return;
+
+      const task = state.tasks.find((item) => item.id === checkbox.dataset.taskId);
+      if (task) {
+        task.done = checkbox.checked;
+        saveState();
+        renderTasks();
+      }
+    });
+
+    filter.addEventListener("change", renderTasks);
+
+    document.getElementById("addTaskForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const titleInput = document.getElementById("newTaskTitle");
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      state.tasks.push({
+        id: `custom-${Date.now()}`,
+        title,
+        track: document.getElementById("newTaskTrack").value,
+        done: false
+      });
+
+      titleInput.value = "";
+      saveState();
+      renderTasks();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!window.confirm("Reset AI roadmap progress on this browser?")) return;
+
+      state = { tasks: defaultTasks, weeklyFocus: "", habits: {} };
+      weeklyFocus.value = "";
+      document.querySelectorAll(".habit-check").forEach((box) => {
+        box.checked = false;
+      });
+      saveState();
+      renderTasks();
+    });
+
+    weeklyFocus.value = state.weeklyFocus;
+    weeklyFocus.addEventListener("input", () => {
+      state.weeklyFocus = weeklyFocus.value;
+      saveState();
+    });
+
+    document.querySelectorAll(".habit-check").forEach((box) => {
+      box.checked = Boolean(state.habits[box.dataset.key]);
+      box.addEventListener("change", () => {
+        state.habits[box.dataset.key] = box.checked;
+        saveState();
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      progressJson.value = JSON.stringify(state, null, 2);
+      progressJson.focus();
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      try {
+        const imported = JSON.parse(progressJson.value);
+        if (!imported || !Array.isArray(imported.tasks)) {
+          throw new Error("Missing tasks array");
+        }
+
+        state = {
+          tasks: imported.tasks,
+          weeklyFocus: imported.weeklyFocus || "",
+          habits: imported.habits || {}
+        };
+
+        weeklyFocus.value = state.weeklyFocus;
+        document.querySelectorAll(".habit-check").forEach((box) => {
+          box.checked = Boolean(state.habits[box.dataset.key]);
+        });
+        saveState();
+        renderTasks();
+      } catch (error) {
+        window.alert("Could not import progress JSON. Please check the pasted text.");
+      }
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>

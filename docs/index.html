@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Preparation Dashboard</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --ink: #18201c;
+      --muted: #637067;
+      --line: #d7d2c5;
+      --paper: #fffdf7;
+      --green: #136f63;
+      --green-2: #e0f1eb;
+      --blue: #224f8f;
+      --blue-2: #e5eefb;
+      --red: #a84432;
+      --red-2: #f8e5df;
+      --gold: #8b6413;
+      --gold-2: #f5ebcc;
+      --shadow: 0 18px 45px rgba(24, 32, 28, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(14, 18, 16, 0.92), rgba(14, 18, 16, 0.62) 54%, rgba(14, 18, 16, 0.2)),
+        url("assets/prep-map.svg") center / cover;
+      color: #fffdf7;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 34%;
+      background: linear-gradient(0deg, var(--bg), rgba(247, 245, 239, 0));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 44px 0 96px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #dbeee8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #44d6aa;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 6.2rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #ece9df;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 7px;
+      background: #fffdf7;
+      color: var(--ink);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 253, 247, 0.14);
+      color: #fffdf7;
+      outline: 1px solid rgba(255, 253, 247, 0.34);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 32px));
+      margin: -56px auto 64px;
+    }
+
+    .topline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .metric,
+    .panel,
+    .task,
+    .timeline-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      min-height: 112px;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .profile-list,
+    .skill-grid,
+    .timeline,
+    .resource-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .profile-list li,
+    .resource-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-list li:last-child,
+    .resource-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .value {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfaf4;
+    }
+
+    .skill strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .skill span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .control-btn,
+    .select,
+    .input {
+      min-height: 38px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fffdf7;
+      color: var(--ink);
+      padding: 0 12px;
+    }
+
+    .control-btn {
+      font-weight: 800;
+    }
+
+    .control-btn.primary {
+      background: var(--ink);
+      color: #fffdf7;
+      border-color: var(--ink);
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7e2d6;
+      border: 1px solid var(--line);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #2e8fb3);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: none;
+    }
+
+    .task input {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    .task-title {
+      margin: 0;
+      font-weight: 850;
+    }
+
+    .task-meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .pill.mern {
+      background: var(--green-2);
+      color: var(--green);
+    }
+
+    .pill.odoo {
+      background: var(--blue-2);
+      color: var(--blue);
+    }
+
+    .pill.deploy {
+      background: var(--gold-2);
+      color: var(--gold);
+    }
+
+    .pill.ai {
+      background: var(--red-2);
+      color: var(--red);
+    }
+
+    .timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .timeline-item {
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fffdf7;
+      padding: 14px;
+      color: var(--ink);
+    }
+
+    .add-task {
+      display: grid;
+      grid-template-columns: 1fr 140px auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 0 16px 42px;
+    }
+
+    @media (max-width: 880px) {
+      .topline,
+      .grid,
+      .timeline,
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        margin-top: -40px;
+      }
+
+      .add-task {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 68vh;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner {
+        width: min(100% - 24px, 1120px);
+        padding-bottom: 76px;
+      }
+
+      main {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .metric,
+      .panel {
+        padding: 16px;
+      }
+
+      .task {
+        grid-template-columns: 26px 1fr;
+      }
+
+      .task .pill {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .profile-list li,
+      .resource-list li {
+        display: grid;
+      }
+
+      .value {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="dot"></span> One-year developer growth plan</p>
+        <h1>MERN, Odoo ERP, deployment, and AI preparation dashboard</h1>
+        <p class="hero-copy">
+          A focused roadmap for interview preparation, portfolio improvement, deployment confidence, and measurable weekly progress.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#tasks">Start Today</a>
+          <a class="btn secondary" href="ai-roadmap.html">AI Specialist Roadmap</a>
+          <a class="btn secondary" href="#report">View Report</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="topline" aria-label="Preparation metrics">
+        <article class="metric">
+          <span>Experience</span>
+          <strong>1 year</strong>
+        </article>
+        <article class="metric">
+          <span>Core Track</span>
+          <strong>MERN</strong>
+        </article>
+        <article class="metric">
+          <span>ERP Track</span>
+          <strong>Odoo 18</strong>
+        </article>
+        <article class="metric">
+          <span>Plan Length</span>
+          <strong>12 weeks</strong>
+        </article>
+      </section>
+
+      <div class="grid">
+        <section>
+          <article class="panel" id="report">
+            <div class="panel-header">
+              <div>
+                <h2>Candidate Report</h2>
+                <p class="section-note">Current profile summary based on the details you provided.</p>
+              </div>
+            </div>
+            <ul class="profile-list">
+              <li><span class="label">Role target</span><span class="value">Software Developer / MERN Developer</span></li>
+              <li><span class="label">Experience</span><span class="value">1 year web development</span></li>
+              <li><span class="label">Backend strength</span><span class="value">Node.js, Express, FastAPI</span></li>
+              <li><span class="label">Frontend strength</span><span class="value">React, HTML, CSS, JavaScript</span></li>
+              <li><span class="label">Business app exposure</span><span class="value">Odoo ERP 18</span></li>
+              <li><span class="label">Deployment exposure</span><span class="value">Linux, Docker, server setup</span></li>
+              <li><span class="label">AI exposure</span><span class="value">LLM, Ollama, AI integrations</span></li>
+              <li><span class="label">Media tooling</span><span class="value">FFmpeg workflows</span></li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Preparation Tracks</h2>
+                <p class="section-note">The plan balances employable depth with interview readiness.</p>
+              </div>
+            </div>
+            <div class="skill-grid">
+              <div class="skill">
+                <strong>MERN stack</strong>
+                <span>Build APIs, authentication, MongoDB models, React state, forms, routing, and production-ready CRUD flows.</span>
+              </div>
+              <div class="skill">
+                <strong>Odoo ERP 18</strong>
+                <span>Revise models, views, security rules, reports, server actions, workflows, and module customization patterns.</span>
+              </div>
+              <div class="skill">
+                <strong>Deployment</strong>
+                <span>Practice Linux commands, Dockerfiles, compose files, Nginx basics, environment variables, logs, and backups.</span>
+              </div>
+              <div class="skill">
+                <strong>AI and media</strong>
+                <span>Create small FastAPI services using Ollama or LLM APIs, and document FFmpeg use cases clearly.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>12 Week Roadmap</h2>
+                <p class="section-note">A practical sequence for job readiness and portfolio proof.</p>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Weeks 1-2: Foundation polish</h3>
+                <p>Refresh JavaScript, Node, Express, React basics, Git, REST APIs, and MongoDB query patterns.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Weeks 3-4: MERN project depth</h3>
+                <p>Build or upgrade one full-stack app with auth, validation, pagination, file upload, and clean README.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Weeks 5-6: Odoo confidence</h3>
+                <p>Prepare one custom Odoo module story covering models, views, access rules, reports, and business flow.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Weeks 7-8: Deployment proof</h3>
+                <p>Containerize projects, deploy on Linux, write setup steps, add logs, env files, and rollback notes.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Weeks 9-10: AI and FastAPI</h3>
+                <p>Create a small AI assistant or document-processing API using FastAPI, Ollama or an LLM provider.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Weeks 11-12: Interview sprint</h3>
+                <p>Practice coding rounds, system design basics, project explanations, HR answers, and mock interviews.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" id="tasks">
+            <div class="panel-header">
+              <div>
+                <h2>Task Tracker</h2>
+                <p class="section-note">Your progress is saved in this browser.</p>
+              </div>
+              <div class="controls">
+                <select class="select" id="filter">
+                  <option value="all">All</option>
+                  <option value="mern">MERN</option>
+                  <option value="odoo">Odoo</option>
+                  <option value="deploy">Deploy</option>
+                  <option value="ai">AI</option>
+                </select>
+                <button class="control-btn" id="resetBtn" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar" aria-label="Overall progress">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-text" id="progressText">0% complete</div>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <form class="add-task" id="addTaskForm">
+              <input class="input" id="newTaskTitle" type="text" placeholder="Add a custom task" required>
+              <select class="select" id="newTaskTrack">
+                <option value="mern">MERN</option>
+                <option value="odoo">Odoo</option>
+                <option value="deploy">Deploy</option>
+                <option value="ai">AI</option>
+              </select>
+              <button class="control-btn primary" type="submit">Add</button>
+            </form>
+          </article>
+        </section>
+
+        <aside>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>This Week</h2>
+                <p class="section-note">Pick one clear outcome and keep it visible.</p>
+              </div>
+            </div>
+            <textarea class="note-area" id="weeklyFocus" placeholder="Example: Finish JWT auth, deploy the MERN project, and write interview notes for the Odoo module."></textarea>
+            <p class="small">Saved automatically.</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Interview Stories</h2>
+                <p class="section-note">Prepare these as 60-90 second answers.</p>
+              </div>
+            </div>
+            <ul class="resource-list">
+              <li><span class="label">MERN</span><span class="value">One full-stack bug you solved</span></li>
+              <li><span class="label">Odoo</span><span class="value">One module customization flow</span></li>
+              <li><span class="label">Linux</span><span class="value">One deployment issue and fix</span></li>
+              <li><span class="label">Docker</span><span class="value">One containerized app setup</span></li>
+              <li><span class="label">AI</span><span class="value">One LLM or Ollama use case</span></li>
+              <li><span class="label">FFmpeg</span><span class="value">One media-processing workflow</span></li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Resume Improvements</h2>
+                <p class="section-note">Update these after reviewing the PDF details.</p>
+              </div>
+            </div>
+            <div class="task-list">
+              <div class="task">
+                <input type="checkbox" class="resume-check" data-key="resume-summary">
+                <div>
+                  <p class="task-title">Rewrite summary with MERN, Odoo, deployment, and AI focus.</p>
+                  <p class="task-meta">Keep it short, measurable, and role-specific.</p>
+                </div>
+              </div>
+              <div class="task">
+                <input type="checkbox" class="resume-check" data-key="resume-projects">
+                <div>
+                  <p class="task-title">Add impact bullets for each project.</p>
+                  <p class="task-meta">Use action, technology, result, and scale where possible.</p>
+                </div>
+              </div>
+              <div class="task">
+                <input type="checkbox" class="resume-check" data-key="resume-links">
+                <div>
+                  <p class="task-title">Verify GitHub, LinkedIn, portfolio, and live demo links.</p>
+                  <p class="task-meta">Every link should support your interview story.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Export Progress</h2>
+                <p class="section-note">Use this before switching browsers or machines.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="control-btn primary" id="exportBtn" type="button">Export JSON</button>
+              <button class="control-btn" id="importBtn" type="button">Import JSON</button>
+            </div>
+            <textarea class="note-area" id="progressJson" placeholder="Exported progress appears here. Paste saved JSON here before importing."></textarea>
+          </article>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Built as a static GitHub Pages-ready preparation report. Progress is stored locally in your browser.
+    </footer>
+  </div>
+
+  <script>
+    const storageKey = "developer-prep-dashboard-v1";
+    const defaultTasks = [
+      { id: "js-revision", title: "Revise JavaScript fundamentals: closures, promises, async/await, array methods, and modules.", track: "mern", done: false },
+      { id: "express-api", title: "Build an Express API with validation, error handling, JWT auth, and protected routes.", track: "mern", done: false },
+      { id: "react-polish", title: "Create reusable React components for forms, tables, modals, loading states, and error states.", track: "mern", done: false },
+      { id: "mongo-models", title: "Practice MongoDB schema design, indexes, aggregation basics, pagination, and filtering.", track: "mern", done: false },
+      { id: "odoo-module", title: "Prepare one Odoo 18 custom module with model, views, menu, security, and business workflow.", track: "odoo", done: false },
+      { id: "odoo-report", title: "Document one Odoo report or automation feature with screenshots and explanation.", track: "odoo", done: false },
+      { id: "linux-deploy", title: "Deploy one project on Linux with Nginx, environment variables, process management, and logs.", track: "deploy", done: false },
+      { id: "docker-compose", title: "Write Dockerfile and docker-compose setup for one MERN or FastAPI project.", track: "deploy", done: false },
+      { id: "fastapi-ai", title: "Build a FastAPI endpoint that connects to an LLM or Ollama workflow.", track: "ai", done: false },
+      { id: "ffmpeg-demo", title: "Create an FFmpeg demo: compress, trim, convert, extract thumbnail, and document commands.", track: "ai", done: false },
+      { id: "portfolio-readme", title: "Improve README files with setup, features, tech stack, screenshots, and deployment links.", track: "mern", done: false },
+      { id: "mock-interview", title: "Complete two mock interviews and write down weak topics after each one.", track: "deploy", done: false }
+    ];
+
+    const trackLabels = {
+      mern: "MERN",
+      odoo: "Odoo",
+      deploy: "Deploy",
+      ai: "AI"
+    };
+
+    const taskList = document.getElementById("taskList");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const filter = document.getElementById("filter");
+    const weeklyFocus = document.getElementById("weeklyFocus");
+    const progressJson = document.getElementById("progressJson");
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && Array.isArray(saved.tasks)) {
+          return {
+            tasks: saved.tasks,
+            weeklyFocus: saved.weeklyFocus || "",
+            resumeChecks: saved.resumeChecks || {}
+          };
+        }
+      } catch (error) {
+        console.warn("Could not load dashboard state", error);
+      }
+
+      return {
+        tasks: defaultTasks,
+        weeklyFocus: "",
+        resumeChecks: {}
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function renderTasks() {
+      const selected = filter.value;
+      const visibleTasks = state.tasks.filter((task) => selected === "all" || task.track === selected);
+
+      taskList.innerHTML = visibleTasks.map((task) => `
+        <label class="task">
+          <input type="checkbox" data-task-id="${task.id}" ${task.done ? "checked" : ""}>
+          <div>
+            <p class="task-title">${task.title}</p>
+            <p class="task-meta">${task.done ? "Completed" : "Pending"} · ${trackLabels[task.track]}</p>
+          </div>
+          <span class="pill ${task.track}">${trackLabels[task.track]}</span>
+        </label>
+      `).join("");
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter((task) => task.done).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressFill.style.width = `${percent}%`;
+      progressText.textContent = `${percent}% complete · ${done} of ${total} tasks done`;
+    }
+
+    taskList.addEventListener("change", (event) => {
+      const checkbox = event.target.closest("input[type='checkbox']");
+      if (!checkbox) return;
+
+      const task = state.tasks.find((item) => item.id === checkbox.dataset.taskId);
+      if (task) {
+        task.done = checkbox.checked;
+        saveState();
+        renderTasks();
+      }
+    });
+
+    filter.addEventListener("change", renderTasks);
+
+    document.getElementById("addTaskForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const titleInput = document.getElementById("newTaskTitle");
+      const trackInput = document.getElementById("newTaskTrack");
+      const title = titleInput.value.trim();
+
+      if (!title) return;
+
+      state.tasks.push({
+        id: `custom-${Date.now()}`,
+        title,
+        track: trackInput.value,
+        done: false
+      });
+
+      titleInput.value = "";
+      saveState();
+      renderTasks();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const confirmed = window.confirm("Reset all preparation progress on this browser?");
+      if (!confirmed) return;
+
+      state = {
+        tasks: defaultTasks,
+        weeklyFocus: "",
+        resumeChecks: {}
+      };
+
+      weeklyFocus.value = "";
+      document.querySelectorAll(".resume-check").forEach((box) => {
+        box.checked = false;
+      });
+      saveState();
+      renderTasks();
+    });
+
+    weeklyFocus.value = state.weeklyFocus;
+    weeklyFocus.addEventListener("input", () => {
+      state.weeklyFocus = weeklyFocus.value;
+      saveState();
+    });
+
+    document.querySelectorAll(".resume-check").forEach((box) => {
+      box.checked = Boolean(state.resumeChecks[box.dataset.key]);
+      box.addEventListener("change", () => {
+        state.resumeChecks[box.dataset.key] = box.checked;
+        saveState();
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      progressJson.value = JSON.stringify(state, null, 2);
+      progressJson.focus();
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      try {
+        const imported = JSON.parse(progressJson.value);
+        if (!imported || !Array.isArray(imported.tasks)) {
+          throw new Error("Missing tasks array");
+        }
+        state = {
+          tasks: imported.tasks,
+          weeklyFocus: imported.weeklyFocus || "",
+          resumeChecks: imported.resumeChecks || {}
+        };
+        weeklyFocus.value = state.weeklyFocus;
+        document.querySelectorAll(".resume-check").forEach((box) => {
+          box.checked = Boolean(state.resumeChecks[box.dataset.key]);
+        });
+        saveState();
+        renderTasks();
+      } catch (error) {
+        window.alert("Could not import progress JSON. Please check the pasted text.");
+      }
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
